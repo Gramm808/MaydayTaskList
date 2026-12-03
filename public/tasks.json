@@ -732,6 +732,15 @@
       "images": [
         "photos/item-76-a.jpg"
       ]
+    },
+    {
+      "id": "E-27",
+      "category": "electrical",
+      "location": "Blower",
+      "description": "Blower is consistently tripping overload. The overloads are maxed out at 29A.",
+      "images": [
+        "photos/item-77-a.jpg"
+      ]
     }
   ],
   "priorities": [
