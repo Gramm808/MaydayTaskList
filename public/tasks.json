@@ -1,7 +1,7 @@
 {
   "title": "Mayday Task List",
   "subtitle": "Items to fix or complete",
-  "updated": "2026-11-24",
+  "updated": "2026-12-03",
   "tasks": [
     {
       "id": "E-1",
@@ -723,6 +723,15 @@
       "location": "Exhaust Fan #2",
       "description": "Exhaust Fan #2 keeps tripping the breaker before the soft start shifts into phase lock.",
       "images": []
+    },
+    {
+      "id": "M-47",
+      "category": "mechanical",
+      "location": "Near tank 538 and Line 5 dryer",
+      "description": "Glue air agitation pipe together near tank 538 and Line 5 dryer.",
+      "images": [
+        "photos/item-76-a.jpg"
+      ]
     }
   ],
   "priorities": [
