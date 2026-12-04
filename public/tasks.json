@@ -1,7 +1,7 @@
 {
   "title": "Mayday Task List",
   "subtitle": "Items to fix or complete",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "tasks": [
     {
       "id": "E-1",
@@ -621,7 +621,8 @@
       "description": "Steam lines need to be offset away from tank 113. The line is up against the plastic tank wall.",
       "images": [
         "photos/item-66-a.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-18",
@@ -732,7 +733,8 @@
       "description": "Glue air agitation pipe together near tank 538 and Line 5 dryer.",
       "images": [
         "photos/item-76-a.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-27",
