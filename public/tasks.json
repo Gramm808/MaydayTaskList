@@ -744,6 +744,13 @@
       "images": [
         "photos/item-77-a.jpg"
       ]
+    },
+    {
+      "id": "M-48",
+      "category": "mechanical",
+      "location": "Steam piping",
+      "description": "Some steam piping changes will be needed to enable the insulation to be installed. Insulators are reviewing now.",
+      "images": []
     }
   ],
   "priorities": [
