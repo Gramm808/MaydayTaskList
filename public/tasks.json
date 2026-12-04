@@ -764,6 +764,16 @@
         "photos/item-78-a.jpg",
         "photos/item-78-b.jpg"
       ]
+    },
+    {
+      "id": "M-50",
+      "category": "mechanical",
+      "location": "Tank 102",
+      "description": "Steam piping change needed here so the insulation can be installed.",
+      "images": [
+        "photos/item-79-a.jpg",
+        "photos/item-79-b.jpg"
+      ]
     }
   ],
   "priorities": [
