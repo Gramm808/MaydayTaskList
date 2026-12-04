@@ -754,6 +754,16 @@
       "location": "Steam piping",
       "description": "Some steam piping changes will be needed to enable the insulation to be installed. Insulators are reviewing now.",
       "images": []
+    },
+    {
+      "id": "M-49",
+      "category": "mechanical",
+      "location": "Tank 101",
+      "description": "Steam piping change needed here so the insulation can be installed.",
+      "images": [
+        "photos/item-78-a.jpg",
+        "photos/item-78-b.jpg"
+      ]
     }
   ],
   "priorities": [
