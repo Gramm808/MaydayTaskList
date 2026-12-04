@@ -734,7 +734,10 @@
       "images": [
         "photos/item-76-a.jpg"
       ],
-      "done": true
+      "done": true,
+      "after_images": [
+        "photos/item-76-after.jpg"
+      ]
     },
     {
       "id": "E-27",

@@ -151,3 +151,9 @@ a.btn.private { --cat: var(--muted); }
 .priorities { padding-bottom: 6px; }
 .card { scroll-margin-top: 12px; }
 .card.flash { outline: 3px solid var(--cat, var(--text)); outline-offset: 2px; transition: outline-color 1s; }
+
+.ba-toggle { display: inline-flex; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ba-toggle button { font: inherit; font-weight: 600; padding: 10px 18px; min-height: 44px; border: 0; background: var(--card); color: inherit; cursor: pointer; }
+.ba-toggle button + button { border-left: 1px solid var(--line); }
+.ba-toggle button[aria-pressed="true"] { background: #1d4ed8; color: #fff; }
+.ba-toggle + div > .imgs { margin-top: 8px; }

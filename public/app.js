@@ -83,16 +83,37 @@
       rows.forEach(function (r) { more.appendChild(field(r[0], r[1])); });
     }
 
-    var imgs = t.images || [];
-    if (imgs.length) {
-      var grid = el('div', 'imgs' + (imgs.length > 1 ? ' multi' : ''));
-      imgs.forEach(function (src) {
+    var before = t.images || [];
+    var after = isDone ? (t.after_images || []) : [];
+    function makeGrid(srcs, label) {
+      var grid = el('div', 'imgs' + (srcs.length > 1 ? ' multi' : ''));
+      srcs.forEach(function (src) {
         var a = el('a'); a.href = asset(src); a.target = '_blank'; a.rel = 'noopener';
         var im = el('img'); im.src = asset(src); im.loading = 'lazy';
-        im.alt = 'Item ' + t.id + (t.location ? ' – ' + t.location : '');
+        im.alt = (label ? label + ' – ' : '') + 'Item ' + t.id + (t.location ? ' – ' + t.location : '');
         a.appendChild(im); grid.appendChild(a);
       });
-      card.appendChild(grid);
+      return grid;
+    }
+    if (after.length && before.length) {
+      var toggle = el('div', 'ba-toggle');
+      var bBtn = el('button', null, 'Before'); var aBtn = el('button', null, 'After');
+      bBtn.type = 'button'; aBtn.type = 'button';
+      var holder = el('div');
+      function show(which) {
+        var isAfter = which === 'after';
+        bBtn.setAttribute('aria-pressed', String(!isAfter));
+        aBtn.setAttribute('aria-pressed', String(isAfter));
+        holder.textContent = '';
+        holder.appendChild(isAfter ? makeGrid(after, 'After') : makeGrid(before, 'Before'));
+      }
+      bBtn.addEventListener('click', function () { show('before'); });
+      aBtn.addEventListener('click', function () { show('after'); });
+      toggle.appendChild(bBtn); toggle.appendChild(aBtn);
+      card.appendChild(toggle); card.appendChild(holder);
+      show('after');
+    } else if (before.length || after.length) {
+      card.appendChild(makeGrid(before.length ? before : after, ''));
     }
     if (rows.length) card.appendChild(more);
     return card;
