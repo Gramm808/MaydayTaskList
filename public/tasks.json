@@ -637,7 +637,8 @@
       "images": [
         "photos/item-67-a.jpg",
         "photos/item-67-b.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-19",
@@ -647,7 +648,8 @@
       "images": [
         "photos/item-68-a.jpg",
         "photos/item-68-b.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-20",
@@ -658,7 +660,8 @@
         "photos/item-69-a.jpg",
         "photos/item-69-b.jpg",
         "photos/item-69-c.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-21",
