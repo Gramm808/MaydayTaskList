@@ -663,7 +663,8 @@
       "images": [
         "photos/item-70-a.jpg",
         "photos/item-70-b.jpg"
-      ]
+      ],
+      "current_state": "Breakers hold, but heating and cooling are reversed."
     },
     {
       "id": "E-22",
@@ -673,7 +674,8 @@
       "images": [
         "photos/item-71-a.jpg",
         "photos/item-71-b.jpg"
-      ]
+      ],
+      "current_state": "Breaker holds, but the coil is not engaging."
     },
     {
       "id": "E-23",
@@ -683,7 +685,8 @@
       "images": [
         "photos/item-72-a.jpg",
         "photos/item-72-b.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "M-46",
@@ -717,14 +720,16 @@
         "photos/item-75-a.jpg",
         "photos/item-75-b.jpg",
         "photos/item-75-c.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "E-26",
       "category": "electrical",
       "location": "Exhaust Fan #2",
       "description": "Exhaust Fan #2 keeps tripping the breaker before the soft start shifts into phase lock.",
-      "images": []
+      "images": [],
+      "current_state": "Needs a 50A breaker installed and 8 AWG run from the panel to the roof."
     },
     {
       "id": "M-47",
@@ -746,7 +751,8 @@
       "description": "Blower is consistently tripping overload. The overloads are maxed out at 29A.",
       "images": [
         "photos/item-77-a.jpg"
-      ]
+      ],
+      "done": true
     },
     {
       "id": "M-48",
