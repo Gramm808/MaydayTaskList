@@ -680,7 +680,7 @@
         "photos/item-71-a.jpg",
         "photos/item-71-b.jpg"
       ],
-      "current_state": "Breaker holds, but the coil is not engaging."
+      "done": true
     },
     {
       "id": "E-23",
