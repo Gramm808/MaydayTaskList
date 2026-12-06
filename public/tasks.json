@@ -672,7 +672,7 @@
         "photos/item-70-a.jpg",
         "photos/item-70-b.jpg"
       ],
-      "current_state": "Breakers hold, but heating and cooling are reversed."
+      "done": true
     },
     {
       "id": "E-22",
