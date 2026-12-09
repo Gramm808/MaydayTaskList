@@ -1000,6 +1000,15 @@
       "images": [
         "photos/item-102-a.jpg"
       ]
+    },
+    {
+      "id": "M-74",
+      "category": "mechanical",
+      "location": "Fume hoods",
+      "description": "Clean tops of fume hoods.",
+      "images": [
+        "photos/item-103-a.jpg"
+      ]
     }
   ],
   "priorities": [
