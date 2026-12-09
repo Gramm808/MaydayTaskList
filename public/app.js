@@ -57,8 +57,8 @@
     return wrap;
   }
 
-  function makeCard(t, isDone) {
-    var card = el('article', 'card' + (isDone ? ' done' : '') + (t.category ? ' cat-' + t.category : ''));
+  function makeCard(t, isDone, kids, isSub) {
+    var card = el('article', 'card' + (isDone ? ' done' : '') + (isSub ? ' subtask' : '') + (t.category ? ' cat-' + t.category : ''));
     if (t.id) card.id = t.id;
     var top = el('div', 'top');
     top.appendChild(el('div', 'num', isDone ? t.id + ' ✓' : t.id));
@@ -116,6 +116,16 @@
       card.appendChild(makeGrid(before.length ? before : after, ''));
     }
     if (rows.length) card.appendChild(more);
+    if (kids && kids.length) {
+      var doneKids = kids.filter(function (k) { return k.done; }).length;
+      var sdet = el('details', 'subtasks');
+      var ssum = el('summary', null, 'Sub-tasks ');
+      ssum.appendChild(el('span', 'count', '(' + (kids.length - doneKids) + ' open' + (doneKids ? ' · ' + doneKids + ' done' : '') + ')'));
+      sdet.appendChild(ssum);
+      kids.filter(function (k) { return !k.done; }).forEach(function (k) { sdet.appendChild(makeCard(k, false, null, true)); });
+      kids.filter(function (k) { return k.done; }).forEach(function (k) { sdet.appendChild(makeCard(k, true, null, true)); });
+      card.appendChild(sdet);
+    }
     return card;
   }
 
@@ -125,13 +135,24 @@
     var open = items.filter(function (t) { return !t.done; });
     var done = items.filter(function (t) { return t.done; });
 
+    // Sub-tasks: an item with "parent": "<id>" renders inside that parent's card when the parent is on this page.
+    var ids = {};
+    items.forEach(function (t) { ids[t.id] = true; });
+    var kidsOf = {};
+    items.forEach(function (t) {
+      if (t.parent && ids[t.parent] && t.parent !== t.id) (kidsOf[t.parent] = kidsOf[t.parent] || []).push(t);
+    });
+    function isKid(t) { return !!(t.parent && ids[t.parent] && t.parent !== t.id); }
+    var topOpen = open.filter(function (t) { return !isKid(t); });
+    var topDone = done.filter(function (t) { return !isKid(t); });
+
     var sub = [];
     if (data.updated) sub.push('Updated ' + data.updated);
     sub.push(open.length + ' open' + (done.length ? ' · ' + done.length + ' done' : ''));
     document.getElementById('sub').textContent = sub.join(' · ');
 
     list.textContent = '';
-    open.forEach(function (t) { list.appendChild(makeCard(t, false)); });
+    topOpen.forEach(function (t) { list.appendChild(makeCard(t, false, kidsOf[t.id])); });
     if (!open.length) list.appendChild(el('div', 'note center', items.length ? 'No open items.' : 'No items yet.'));
 
     if (done.length) {
@@ -139,7 +160,7 @@
       var sum = el('summary', null, 'Completed ');
       sum.appendChild(el('span', 'count', '(' + done.length + ')'));
       det.appendChild(sum);
-      done.forEach(function (t) { det.appendChild(makeCard(t, true)); });
+      topDone.forEach(function (t) { det.appendChild(makeCard(t, true, kidsOf[t.id])); });
       list.appendChild(det);
     }
   }
@@ -186,8 +207,9 @@
     if (!id) return;
     var target = document.getElementById(id);
     if (!target) return;
-    var grp = target.closest('details.done-group');
-    if (grp) grp.open = true;
+    for (var g = target.parentElement; g; g = g.parentElement) {
+      if (g.tagName === 'DETAILS') g.open = true;
+    }
     target.scrollIntoView({ block: 'start' });
     target.classList.add('flash');
     setTimeout(function () { target.classList.remove('flash'); }, 2500);

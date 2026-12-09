@@ -157,3 +157,12 @@ a.btn.private { --cat: var(--muted); }
 .ba-toggle button + button { border-left: 1px solid var(--line); }
 .ba-toggle button[aria-pressed="true"] { background: #1d4ed8; color: #fff; }
 .ba-toggle + div > .imgs { margin-top: 8px; }
+
+/* Sub-tasks nested inside a parent card */
+details.subtasks { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+details.subtasks > summary { cursor: pointer; font-weight: 650; list-style: none; min-height: 44px; display: flex; align-items: center; }
+details.subtasks > summary::-webkit-details-marker { display: none; }
+details.subtasks > summary::before { content: ''; width: 8px; height: 8px; margin-right: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+details.subtasks[open] > summary::before { transform: rotate(45deg); }
+details.subtasks > summary .count { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.card.subtask { margin: 10px 0 0 10px; box-shadow: none; border-left: 3px solid var(--cat, var(--line)); }
